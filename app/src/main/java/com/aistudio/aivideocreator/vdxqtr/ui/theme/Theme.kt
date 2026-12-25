@@ -1,41 +1,41 @@
 package com.aistudio.aivideocreator.vdxqtr.ui.theme
 
-import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Shapes
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
 
 private val PixoDarkColorScheme = darkColorScheme(
-    primary = PixoBlue,
+    primary = PixoCyan,
     secondary = PixoViolet,
+    tertiary = PixoBlue,
     background = PixoNight,
     surface = PixoSurfaceDark,
+    surfaceVariant = PixoSurfaceVariant,
+    outline = PixoOutline,
     onPrimary = Color.White,
     onSecondary = Color.White,
     onBackground = PixoTextLight,
     onSurface = PixoTextLight,
+    onSurfaceVariant = PixoTextMuted,
 )
 
-private val PixoLightColorScheme = lightColorScheme(
-    primary = Color(0xFF2563EB),
-    secondary = PixoViolet,
-    background = PixoDay,
-    surface = PixoSurfaceLight,
-    onPrimary = Color.White,
-    onSecondary = Color.White,
-    onBackground = PixoTextDark,
-    onSurface = PixoTextDark,
+private val PixoShapes = Shapes(
+    small = RoundedCornerShape(10.dp),
+    medium = RoundedCornerShape(16.dp),
+    large = RoundedCornerShape(22.dp),
 )
 
 @Composable
 fun PixoGITheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit,
 ) {
     MaterialTheme(
-        colorScheme = if (darkTheme) PixoDarkColorScheme else PixoLightColorScheme,
+        colorScheme = PixoDarkColorScheme,
+        shapes = PixoShapes,
         content = content,
     )
 }
